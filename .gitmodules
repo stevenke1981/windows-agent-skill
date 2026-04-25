@@ -1,0 +1,11 @@
+[submodule "engines/uia-python"]
+	path = engines/uia-python
+	url = https://github.com/CursorTouch/Windows-Use.git
+
+[submodule "engines/cua-loop"]
+	path = engines/cua-loop
+	url = https://github.com/microsoft/cua_skill.git
+
+[submodule "engines/powerskills"]
+	path = engines/powerskills
+	url = https://github.com/aloth/PowerSkills.git

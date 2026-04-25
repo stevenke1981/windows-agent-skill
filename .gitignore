@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+
+# PowerShell
+*.ps1xml
+
+# Editors
+.vscode/
+.idea/
+*.swp
+*~
+
+# OS
+Thumbs.db
+.DS_Store
+desktop.ini
+
+# Logs & audit
+*.log
+audit.jsonl
+
+# Secrets
+.env
+*.secret
+
+# Submodules built artifacts
+engines/uia-python/__pycache__/
+engines/cua-loop/__pycache__/

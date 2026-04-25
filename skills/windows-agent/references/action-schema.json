@@ -1,0 +1,54 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "WindowsAgentAction",
+  "description": "統一動作 Schema，所有子 Skill 輸出須符合此格式",
+  "type": "object",
+  "required": ["timestamp", "skill", "action_type", "target", "dry_run"],
+  "properties": {
+    "timestamp": {
+      "type": "string",
+      "format": "date-time",
+      "description": "ISO 8601 格式時間戳"
+    },
+    "skill": {
+      "type": "string",
+      "enum": [
+        "gui-automation",
+        "powershell-patterns",
+        "com-automation",
+        "winrm-remoting",
+        "scheduled-tasks",
+        "registry-safe-edit"
+      ]
+    },
+    "action_type": {
+      "type": "string",
+      "enum": ["read", "create", "modify", "delete", "execute", "screenshot", "click", "type"]
+    },
+    "target": {
+      "type": "string",
+      "description": "操作目標（路徑、元素名稱、登錄機碼等）"
+    },
+    "dry_run": {
+      "type": "boolean",
+      "description": "true = 僅預覽，不實際執行"
+    },
+    "parameters": {
+      "type": "object",
+      "description": "動作特定參數"
+    },
+    "result": {
+      "type": "string",
+      "enum": ["success", "failure", "skipped", "pending"],
+      "description": "執行結果"
+    },
+    "error": {
+      "type": "string",
+      "description": "失敗時的錯誤訊息"
+    },
+    "caller": {
+      "type": "string",
+      "description": "呼叫此動作的 Skill 或使用者"
+    }
+  }
+}
